@@ -3,31 +3,35 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { setToken } from '@/hooks/useAuth';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState(null);
   const router = useRouter();
+  const [pending, setPending] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage(null);
+    if (pending) return;
+    setPending(true);
+    setMessage('');
 
-    const res = await fetch('/api/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }, // <-- Add this to ensure JSON is parsed properly on server
-      body: JSON.stringify({ email, password }),
-    });
-
-    const data = await res.json();
-
-    if (res.ok) {
-      localStorage.setItem('token', data.token); // <-- Store token here
-      setMessage('Login successful!');
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.token) throw new Error(data.error || data.message || 'Login failed.');
+      setToken(data.token);
       router.push('/');
-    } else {
-      setMessage(data.error || 'Login failed');
+    } catch (error) {
+      setMessage(error.message || 'Login failed. Please try again.');
+    } finally {
+      setPending(false);
     }
   };
 
@@ -54,10 +58,10 @@ export default function Login() {
         />
 
         <button
-          type="submit"
+          type="submit" disabled={pending}
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
         >
-          Login
+          {pending ? "Logging in..." : "Login"}
         </button>
 
         {message && (

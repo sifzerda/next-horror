@@ -1,6 +1,5 @@
 // src/app/techniques.js
-import CommentForm from '@/components/CommentForm';
-import CommentList from '@/components/CommentList';
+import Comments from '@/components/Comments';
 import Image from "next/image";
 import techBanner from "@/app/assets/techbanner.jpg";
 
@@ -59,8 +58,7 @@ function Techniques() {
 
           <h1 className="text-2xl font-bold mb-4">Leave a Comment</h1>
 
-          <CommentForm />
-          <CommentList />
+          <Comments />
 
           {/* Back to Top Link */}
           <a href="#" className="mt-6 inline-block px-4 py-2 bg-white text-black rounded shadow hover:bg-gray-200 transition">Back to Top</a>
