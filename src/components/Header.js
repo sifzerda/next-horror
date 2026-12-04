@@ -1,29 +1,25 @@
 'use client';
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import useAuth, { setToken } from "@/hooks/useAuth";
+import { getArticle } from "@/utils/articles.mjs";
 
 function Header() {
   const pathname = usePathname();
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    setIsLoggedIn(!!token);
-  }, []);
+  const router = useRouter();
+  const isLoggedIn = !!useAuth();
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    window.location.href = '/';
+    setToken(null);
+    router.push('/');
   };
 
   // Base links
   const links = [
-    { href: '/', label: 'About' },
-    { href: '/contact', label: 'Contact' },
-    { href: '/', label: 'Fiction Map' },
+    { href: '/', label: getArticle('/').title },
+    { href: '/contact', label: getArticle('/contact').title },
+    { href: 'https://fictionmap.vercel.app', label: 'Fiction Map' },
   ];
 
   if (isLoggedIn) {
@@ -36,37 +32,30 @@ function Header() {
   }
 
   return (
-    <header className="w-full z-50 bg-black border-b border-gray-900 shadow-lg h-20 flex flex-col sm:flex-row justify-between items-center px-6 sm:pl-64 relative overflow-hidden">
+    <header className="site-header">
 
-      {/* Animated fog/gradient behind header */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="w-full h-full bg-gradient-to-b from-black via-transparent to-black opacity-20 animate-fade-slow"></div>
-      </div>
+      <Link href="/" className="site-brand">
+        <span className="site-brand-name">Horror Map</span>
+        <span className="site-brand-tagline">The craft of fear</span>
+      </Link>
 
-      {/* Left: Logo + Site Name */}
-      <div className="flex items-center gap-3 z-10">
-        <div className="relative h-12 w-12">
-          <Image
-            src="/vercel.svg"
-            alt="Site Logo"
-            fill
-            style={{ objectFit: 'contain' }}
-            priority
-          />
-        </div>
-        <span className="text-2xl sm:text-3xl font-extrabold font-serif uppercase tracking-widest text-red-700 drop-shadow-[0_0_8px_rgba(255,0,0,0.7)] flicker glow-hover">
-          My Website
-        </span>
-      </div>
+      <form action="/search" onSubmit={event => {
+        event.preventDefault();
+        const query = String(new FormData(event.currentTarget).get("q") || "").trim();
+        if (query) router.push(`/search?q=${encodeURIComponent(query)}`);
+      }} className="site-search">
+        <input name="q" aria-label="Search by keyword" placeholder="Search by keyword..." type="search" required className="field" />
+        <button type="submit" className="action-button">Search</button>
+      </form>
 
       {/* Right: Navigation */}
-      <nav className="flex gap-4 z-10 mt-2 sm:mt-0">
+      <nav aria-label="Main navigation" className="header-nav">
         {links.map(({ href, label, onClick }) => (
           onClick ? (
             <button
               key={label}
               onClick={onClick}
-              className="uppercase tracking-widest font-serif text-gray-400 hover:text-red-600 flicker glow-hover transition px-2 py-1 rounded border border-gray-700"
+              className="nav-link"
             >
               {label}
             </button>
@@ -74,7 +63,8 @@ function Header() {
             <Link
               key={label}
               href={href}
-              className={`uppercase tracking-widest font-serif text-gray-400 hover:text-red-600 flicker glow-hover transition px-2 py-1 rounded border border-gray-700 ${pathname === href ? 'underline font-semibold' : ''}`}
+              aria-current={pathname === href ? "page" : undefined}
+              className="nav-link"
             >
               {label}
             </Link>

@@ -1,73 +1,40 @@
-import {
-  Geist,
-  Geist_Mono,
-  Amatic_SC,
-  Rubik,
-  Source_Code_Pro
-} from "next/font/google";
+import localFont from "next/font/local";
 import "../../styles/globals.css";
+import { SITE } from "../utils/site.mjs";
 
-import Header from "../components/Header";
-//import Navigation from "../components/Navigation";
-import Sidebar from "../components/Sidebar";
-import Footer from "../components/Footer";
-import UCBanner from "../components/UnderConstruction";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const amatic = localFont({
+  src: [
+    { path: "../fonts/amatic-sc-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/amatic-sc-latin-700-normal.woff2", weight: "700", style: "normal" }
+  ],
+  variable: "--font-amatic-sc", display: "swap", preload: false, adjustFontFallback: false
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const rubik = localFont({
+  src: [
+    { path: "../fonts/rubik-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/rubik-latin-500-normal.woff2", weight: "500", style: "normal" }
+  ],
+  variable: "--font-rubik", display: "swap", preload: false
 });
 
-const amatic = Amatic_SC({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-amatic-sc',
-});
-
-const rubik = Rubik({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-rubik',
-});
-
-const sourceCodePro = Source_Code_Pro({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-source-code-pro',
+const sourceCodePro = localFont({
+  src: "../fonts/source-code-pro-latin-400-normal.woff2", weight: "400", style: "normal",
+  variable: "--font-source-code-pro", display: "swap", preload: false, adjustFontFallback: false
 });
 
 export const metadata = {
-  title: "The Horror Map",
-  description: "Tips and Techniques for Horror Fiction Writing",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  openGraph: { siteName: SITE.name, type: "website", locale: "en_AU" }
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col">
-
-        <Header />
-        {/*      <Navigation />   */}
-
-        {/* Construction banner */}
-        <UCBanner />
-
-        <div className="flex flex-col sm:flex-row pt-28">
-          <aside className="w-full sm:w-64 bg-gray-100 dark:bg-gray-900 p-6">
-            <Sidebar />
-          </aside>
-
-          <main className="flex-1 p-4 sm:px-6 flex flex-col gap-8 items-center sm:items-start pb-28">
-            {children}
-          </main>
-        </div>
-
-        <Footer />
+    <html lang={SITE.language} className={`${amatic.variable} ${rubik.variable} ${sourceCodePro.variable}`}>
+      <body className="min-h-screen flex flex-col">
+        {children}
       </body>
     </html>
   );

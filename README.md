@@ -1,3 +1,27 @@
+# Horror Map
+
+## Development and verification
+
+Use Node.js 22.12+ (or another release supported by Prisma 7). Install the locked dependencies with `npm ci` once the package lock is synchronised. Configure `DATABASE_URL` and `JWT_SECRET` in an untracked `.env` file; use a development database and a strong secret of at least 32 bytes.
+
+- `npm run dev`: start development server.
+- `npm run lint`: lint source, configuration and tests.
+- `npm run build`: generate Prisma client, build Next.js and generate Pagefind index.
+- `npm run start`: serve the production build, including search.
+- `npm test`: run the default isolated browser tests (no production database).
+- `npx --yes knip@5`: report potential dead code and dependencies; review findings before removing anything.
+- `npm audit`: review dependency advisories; avoid automatic forced upgrades.
+
+Local fonts and licences in `src/fonts` must be committed before deploying. If absent, run `powershell -ExecutionPolicy Bypass -File scripts/install-fonts.ps1` locally first.
+
+Article metadata lives in `src/utils/articles.mjs`. Remove `draft: true` only when content is ready for search and sitemap inclusion.
+
+For real integration tests only, set `E2E_DATABASE_URL` to a dedicated local PostgreSQL database named `horror_map_test`, run `npm run test:db:prepare`, then set `E2E_REAL_DB=1` and run `npm test`. Clear both environment variables afterwards. Never point these commands at production.
+
+On Vercel use the Next.js preset, `npm run build`, the default output directory, and the project environment variables. Verify a preview deployment before merging. Do not enable the E2E database flags in deployment settings.
+
+## Original project notes (historical; not current setup instructions)
+
 
 to do 
 - [ ] add basic formatting:
