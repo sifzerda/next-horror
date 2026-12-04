@@ -3,7 +3,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Layout from '../../components/Layout';
 
 function Signup() {
   const [username, setUsername] = useState('');
@@ -43,7 +42,7 @@ function Signup() {
   }
 
   return (
-    <Layout>
+    <>
       <h1 className="text-2xl font-bold mb-4">Signup</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-sm">
         <input
@@ -75,7 +74,7 @@ function Signup() {
         </button>
       </form>
       {message && <p className="mt-4 text-red-500">{message}</p>}
-    </Layout>
+    </>
   );
 }
 

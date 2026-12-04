@@ -1,13 +1,12 @@
 // src/app/techniques.js
-import Layout from '../../components/Layout';
-import CommentForm from '../../components/CommentForm';
-import CommentList from '../../components/CommentList';
+import CommentForm from '@/components/CommentForm';
+import CommentList from '@/components/CommentList';
 import Image from "next/image";
-import techBanner from "../assets/techbanner.jpg";
+import techBanner from "@/app/assets/techbanner.jpg";
 
-async function Techniques() {
+function Techniques() {
   return (
-    <Layout>
+    <>
       {/* 1st Banner Box */}
       <div className="bg-transparent border border-white text-white rounded-t-md rounded-b-none px-6 pt-4 pb-4 w-full max-w-screen-xl mx-auto shadow">
         <h1 className="font-amatic-sc text-xl font-semibold mb-2 text-center">Techniques</h1>
@@ -113,7 +112,7 @@ async function Techniques() {
 
       </section>
 
-    </Layout>
+    </>
   );
 }
 

@@ -1,5 +1,3 @@
-'use client';
-
 export default function ConstructionBanner() {
   return (
     <div className="w-full bg-yellow-500 text-black font-bold uppercase text-center tracking-widest py-2 relative overflow-hidden">

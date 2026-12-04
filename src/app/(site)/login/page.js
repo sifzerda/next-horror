@@ -3,7 +3,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Layout from '../../components/Layout';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -33,7 +32,7 @@ export default function Login() {
   };
 
   return (
-    <Layout>
+    <>
       <h1 className="text-2xl font-bold mb-4">Login</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-sm">
         <input
@@ -65,6 +64,6 @@ export default function Login() {
           <p className="mt-4 text-sm text-red-600">{message}</p>
         )}
       </form>
-    </Layout>
+    </>
   );
 }
