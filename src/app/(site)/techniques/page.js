@@ -8,7 +8,7 @@ function Techniques() {
     <>
       {/* 1st Banner Box */}
       <div className="bg-transparent border border-white text-white rounded-t-md rounded-b-none px-6 pt-4 pb-4 w-full max-w-screen-xl mx-auto shadow">
-        <h1 className="font-amatic-sc text-xl font-semibold mb-2 text-center">Techniques</h1>
+        <h1 id="article-title" className="font-amatic-sc text-xl font-semibold mb-2 text-center">Techniques</h1>
 
         <blockquote className="text-sm italic mb-2">
           “It is a mistake to fancy that horror is associated inextricably with darkness, silence, and solitude.”
@@ -39,7 +39,7 @@ function Techniques() {
       <section className="w-full max-w-screen-xl mx-auto mt-10 px-4 text-white flex gap-4">
         {/* Text Column */}
         <div className="flex-1">
-          <h3 className="text-xl font-bold mb-2">About the Techniques</h3>
+          <h3 id="about-the-techniques" className="text-xl font-bold mb-2">About the Techniques</h3>
 
           <h2 id="home">Home</h2>
 
@@ -56,17 +56,17 @@ function Techniques() {
 
           <h2 id="contact">Contact</h2>
 
-          <h1 className="text-2xl font-bold mb-4">Leave a Comment</h1>
+          <h1 data-pagefind-ignore className="text-2xl font-bold mb-4">Leave a Comment</h1>
 
           <Comments />
 
           {/* Back to Top Link */}
-          <a href="#" className="mt-6 inline-block px-4 py-2 bg-white text-black rounded shadow hover:bg-gray-200 transition">Back to Top</a>
+          <a data-pagefind-ignore href="#" className="mt-6 inline-block px-4 py-2 bg-white text-black rounded shadow hover:bg-gray-200 transition">Back to Top</a>
 
         </div>
 
         {/* Vertical Boxes on the Right */}
-        <div className="flex flex-col gap-4">
+        <div data-pagefind-ignore className="flex flex-col gap-4">
           {/* About Box */}
           <div className="w-36 bg-gray-800 border border-white text-white flex flex-col items-start justify-center rounded shadow p-4 text-left">
             <div className="font-semibold mb-1 text-red-500">About</div>

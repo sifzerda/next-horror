@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <>
       <div className="bg-transparent border border-white text-white rounded-t-md rounded-b-none px-6 pt-4 pb-4 w-full max-w-screen-xl mx-auto shadow">
-        <h1 className="font-amatic-sc text-xl font-semibold mb-2 text-center">
+        <h1 id="article-title" className="font-amatic-sc text-xl font-semibold mb-2 text-center">
           About
         </h1>
 
@@ -32,7 +32,7 @@ export default function Home() {
       {/* New Section Below Banners */}
       <section className="w-full max-w-screen-xl mx-auto mt-10 px-4 text-white flex gap-4">
         <div className="flex-1">
-          <h3 className="text-xl font-bold mb-2">About</h3>
+          <h3 id="about-this-site" className="text-xl font-bold mb-2">About</h3>
 
           <h2 id="home">Home</h2>
 

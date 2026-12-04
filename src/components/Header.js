@@ -33,7 +33,7 @@ function Header() {
   }
 
   return (
-    <header className="w-full z-50 bg-black border-b border-gray-900 shadow-lg h-20 flex flex-col sm:flex-row justify-between items-center px-6 sm:pl-64 relative overflow-hidden">
+    <header className="w-full z-50 bg-black border-b border-gray-900 shadow-lg min-h-20 py-3 flex flex-col lg:flex-row flex-wrap gap-3 justify-between items-center px-4 sm:pl-64 relative overflow-hidden">
 
       {/* Animated fog/gradient behind header */}
       <div className="absolute inset-0 pointer-events-none">
@@ -56,8 +56,17 @@ function Header() {
         </span>
       </div>
 
+      <form action="/search" onSubmit={event => {
+        event.preventDefault();
+        const query = String(new FormData(event.currentTarget).get("q") || "").trim();
+        if (query) router.push(`/search?q=${encodeURIComponent(query)}`);
+      }} className="flex gap-2 z-10 max-w-full">
+        <input name="q" aria-label="Search by keyword" placeholder="Search by keyword..." type="search" required className="min-w-0 w-44 bg-gray-900 border border-gray-700 rounded px-2 py-1 text-white" />
+        <button type="submit" className="border border-gray-700 rounded px-2 py-1 text-red-400 hover:text-red-300">Search</button>
+      </form>
+
       {/* Right: Navigation */}
-      <nav className="flex gap-4 z-10 mt-2 sm:mt-0">
+      <nav className="flex flex-wrap justify-center gap-2 z-10">
         {links.map(({ href, label, onClick }) => (
           onClick ? (
             <button
