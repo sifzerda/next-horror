@@ -28,6 +28,7 @@ export default function Home() {
           src={banner}
           alt="Atmospheric horror background"
           className="w-full h-auto object-cover"
+          sizes="(min-width: 1536px) 1280px, (min-width: 640px) calc(100vw - 304px), calc(100vw - 32px)"
           priority
         />
       </div>

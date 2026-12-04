@@ -29,11 +29,10 @@ function Techniques() {
       {/* 2nd Banner Box with Image */}
       <div className="bg-transparent border border-white rounded-b-md overflow-hidden w-full max-w-screen-xl mx-auto shadow -mt-8">
         <Image
-          src={techBanner} // Replace with actual path
+          src={techBanner}
           alt="Zombies against a red moon background"
-          width={1600}
-          height={400}
           className="w-full h-auto object-cover"
+          sizes="(min-width: 1536px) 1280px, (min-width: 640px) calc(100vw - 304px), calc(100vw - 32px)"
           priority
         />
       </div>
