@@ -33,7 +33,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang={SITE.language} className={`${amatic.variable} ${rubik.variable} ${sourceCodePro.variable}`}>
-      <body className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col">
+      <body className="min-h-screen flex flex-col">
         {children}
       </body>
     </html>

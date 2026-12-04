@@ -11,14 +11,16 @@ function Sidebar() {
   return (
     <aside
       role="complementary"
-      className="w-full bg-black text-white p-4 z-10 flex flex-col items-center gap-4 sm:w-64 sm:h-screen sm:fixed sm:top-0 sm:left-0 sm:items-start sm:pt-28 sm:border-r-2 sm:border-borderblue">
-      <nav className="w-full">
-        <ul className="flex flex-col items-center gap-4 sm:items-start sm:pl-6 sm:mt-6">
+      className="article-sidebar">
+      <nav aria-label="Article index">
+        <h2 className="sidebar-label">Index</h2>
+        <ul className="sidebar-links">
           {SIDEBAR_LINKS.map(({ href, label }) => (
             <li key={href}>
               <Link
                 href={href}
-                className={`hover:text-red-500 ${pathname === href ? 'underline font-semibold' : ''}`}>
+                aria-current={pathname === href ? "page" : undefined}
+                className="sidebar-link">
                 {label}
               </Link>
             </li>

@@ -36,10 +36,10 @@ export default function Comments() {
   }
 
   return (
-    <div data-pagefind-ignore className="contents">
+    <div data-pagefind-ignore className="comments-panel">
       <CommentForm onCreated={addComment} />
       {loading && <p role="status">Loading comments...</p>}
-      {error && <div role="alert">{error} <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>}
+      {error && <div role="alert" className="comment-notice">{error} <button className="secondary-button" type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>}
       {(!loading && !error || comments.length > 0) && <CommentList comments={comments} />}
     </div>
   );

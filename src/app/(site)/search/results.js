@@ -80,16 +80,16 @@ function MatchingSections({ match }) {
     <>
       <ul aria-label="Matching sections" className="mt-2 space-y-3">
         {visible.map((section, index) => (
-          <li key={`${section.url}-${index}`} className="border-l-2 border-gray-200 pl-3 text-sm text-gray-800">
+          <li key={`${section.url}-${index}`} className="border-l-2 pl-3 text-sm">
             <Link href={section.url} prefetch={false} className="block hover:underline">
-              <strong className="text-red-700">{section.anchor ? section.title : "Article overview"}</strong>
-              {section.excerpt && <span className="block [&_mark]:bg-yellow-200 [&_mark]:text-black" dangerouslySetInnerHTML={{ __html: section.excerpt }} />}
+              <strong>{section.anchor ? section.title : "Article overview"}</strong>
+              {section.excerpt && <span className="block" dangerouslySetInnerHTML={{ __html: section.excerpt }} />}
             </Link>
           </li>
         ))}
       </ul>
       {hiddenCount > 0 && (
-        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)} className="mt-3 text-sm text-red-700 hover:underline">
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)} className="mt-3 text-sm hover:underline">
           {expanded ? "Show fewer sections" : `Show ${hiddenCount} more sections`}
         </button>
       )}
@@ -168,13 +168,13 @@ export default function SearchResultsPage() {
   return (
     <>
 
-      <div className="mt-4 bg-gray-900 border border-gray-700 text-white rounded-sm px-6 pt-4 pb-6 w-full max-w-screen-xl mx-auto">
-        <h1 className="font-serif uppercase text-xl text-red-400 font-semibold mb-2 text-center">
+      <div className="search-controls">
+        <h1 className="text-center">
           Search
         </h1>
-        <div className="flex justify-center items-center gap-2 mb-3 text-sm">
+        <div className="search-toolbar text-sm">
           <label htmlFor="search-topic">Topic:</label>
-          <select id="search-topic" value={topic} onChange={event => changeTopic(event.target.value)} className="bg-white text-black rounded px-2 py-1">
+          <select id="search-topic" value={topic} onChange={event => changeTopic(event.target.value)} className="field">
             <option value="">All topics</option>
             {topics.map(name => <option key={name} value={name}>{name}</option>)}
           </select>
@@ -204,7 +204,7 @@ export default function SearchResultsPage() {
               aria-label="Previous page"
               onClick={() => goToPage(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
-              className="uppercase border border-gray-600 px-2 py-1 rounded hover:text-red-300 hover:border-red-300 transition text-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              className="secondary-button">
               {"\u2190"}
             </button>
             <span className="text-white self-center text-sm">
@@ -214,7 +214,7 @@ export default function SearchResultsPage() {
               aria-label="Next page"
               onClick={() => goToPage(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="uppercase border border-gray-600 px-2 py-1 rounded hover:text-red-300 hover:border-red-300 transition text-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              className="secondary-button">
               {"\u2192"}
             </button>
           </div>
@@ -223,16 +223,16 @@ export default function SearchResultsPage() {
 
       {/* -------------------------search results ------------------------*/}
 
-      <section className="w-full max-w-screen-xl mx-auto px-6 text-black flex flex-col gap-2">
+      <section className="w-full flex flex-col gap-2">
         {paginatedResults.map((match, i) => {
           return (
-            <article key={match.url} className="relative bg-gray-100 border border-gray-300 rounded-xl shadow p-4">
-              <div className="absolute top-2 right-2 bg-yellow-200 text-black text-xs font-semibold px-2 py-0.5 rounded-sm shadow">
+            <article key={match.url} className="relative">
+              <div className="absolute top-2 right-2 text-xs font-semibold px-2 py-0.5 rounded-sm">
                 #{(currentPage - 1) * resultsPerPage + i + 1}
               </div>
               <h2 className="text-base font-semibold mb-1">
                 Page:{" "}
-                <Link href={match.url} prefetch={false} className="text-red-700 hover:underline break-words">
+                <Link href={match.url} prefetch={false} className="hover:underline break-words">
                   {match.meta?.title || match.url}
                 </Link>
               </h2>

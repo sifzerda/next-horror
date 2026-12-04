@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { setToken } from "@/hooks/useAuth";
 
-const inputClass = "border p-2 rounded text-black placeholder-gray-400";
+const inputClass = "field";
 
 export default function AuthForm({ signup = false }) {
   const router = useRouter();
@@ -39,18 +39,18 @@ export default function AuthForm({ signup = false }) {
   }
 
   return (
-    <>
+    <section className="auth-panel">
       <h1 className="text-2xl font-bold mb-4">{title}</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-sm">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
         {signup && <input name="username" type="text" aria-label="Username" placeholder="Username" autoComplete="username" className={inputClass} required disabled={pending} />}
         <input name="email" type="email" aria-label="Email" placeholder="Email" autoComplete="email" className={inputClass} required disabled={pending} />
         <input name="password" type="password" aria-label="Password" placeholder="Password" autoComplete={signup ? "new-password" : "current-password"} className={inputClass} required disabled={pending} />
-        <button type="submit" disabled={pending} className={`bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50 ${signup ? "" : "hover:bg-blue-700"}`}>
+        <button type="submit" disabled={pending} className="action-button">
           {pending ? (signup ? "Signing up..." : "Logging in...") : (signup ? "Sign Up" : "Login")}
         </button>
-        {!signup && message && <p role="alert" className="mt-4 text-sm text-red-600">{message}</p>}
+        {!signup && message && <p role="alert" className="mt-4 text-sm text-red-300">{message}</p>}
       </form>
-      {signup && message && <p role="alert" className="mt-4 text-red-500">{message}</p>}
-    </>
+      {signup && message && <p role="alert" className="mt-4 text-red-300">{message}</p>}
+    </section>
   );
 }

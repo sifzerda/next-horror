@@ -8,65 +8,65 @@ export const metadata = articleMetadata("/");
 export default function Home() {
   return (
     <>
-      <div className="bg-transparent border border-white text-white rounded-t-md rounded-b-none px-6 pt-4 pb-4 w-full max-w-screen-xl mx-auto shadow">
-        <h1 id="article-title" className="font-amatic-sc text-xl font-semibold mb-2 text-center">
+      <div className="article-intro">
+        <h1 id="article-title" className="article-title">
           About
         </h1>
 
-        <blockquote className="text-sm italic mb-2">
+        <blockquote className="article-quote">
           “We shall see that at which dogs howl in the dark, and that at which cats prick up their ears after midnight.”
           <br />
-          <span className="font-rubik block text-right font-medium mt-1">
+          <span className="quote-credit">
             — H. P. Lovecraft
           </span>
         </blockquote>
       </div>
 
       {/* 2nd Banner Box with Image */}
-      <div className="bg-transparent border border-white rounded-b-md overflow-hidden w-full max-w-screen-xl mx-auto shadow -mt-8">
+      <div className="article-banner">
         <Image
           src={banner}
           alt="Atmospheric horror background"
           className="w-full h-auto object-cover"
-          sizes="(min-width: 1536px) 1280px, (min-width: 640px) calc(100vw - 304px), calc(100vw - 32px)"
+          sizes="(min-width: 1440px) 1080px, (min-width: 900px) calc(100vw - 310px), calc(100vw - 32px)"
           priority
         />
       </div>
 
       {/* New Section Below Banners */}
-      <section className="w-full max-w-screen-xl mx-auto mt-10 px-4 text-white flex gap-4">
-        <div className="flex-1">
-          <h3 id="about-this-site" className="text-xl font-bold mb-2">About</h3>
+      <section className="article-content">
+        <div className="article-prose">
+          <h3 id="about-this-site" className="article-section-title">About</h3>
 
           <h2 id="home">Home</h2>
 
-          <p className="text-sm mb-4 font-rubik">
+          <p className="article-paragraph">
             This is a smaller sibling blog to my other site Fiction Map. It&lsquo;s a resource
             for writers looking to improve their craft and write scarier, better horror stories.
           </p>
 
-          <p className="text-sm mb-4 font-rubik">
+          <p className="article-paragraph">
             Horror is a special genre. It is definable by what it does not possess:
             clear plot goals, antagonists, positive themes, tidy resolutions, and happy endings.
           </p>
 
-          <p className="text-sm mb-4 font-rubik">
+          <p className="article-paragraph">
             ...Except for horror, where this is the goal.
           </p>
 
-          <p className="text-sm mb-4 font-rubik">
+          <p className="article-paragraph">
             Special storytelling rules apply to horror, which are covered in this blog. I hope you find it useful!
           </p>
 
           <h2 id="blog">Blog</h2>
 
-          <p className="text-sm font-rubik">
+          <p className="article-paragraph">
             Below are key elements often used in horror storytelling to enhance tension and unsettle the audience.
           </p>
 
           <h2 id="contact">Contact</h2>
 
-          <p className="text-sm font-rubik">
+          <p className="article-paragraph">
             Below are key elements often used in horror storytelling to enhance tension and unsettle the audience.
           </p>
         </div>

@@ -9,6 +9,13 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        surface: "var(--surface)",
+        "surface-raised": "var(--surface-raised)",
+        "surface-hover": "var(--surface-hover)",
+        "theme-border": "var(--line)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
+        "accent-fill": "var(--accent-fill)",
         minty: '#cefff4',
         lred: '#f02652',
         midblue: '#006eff',

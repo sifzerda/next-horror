@@ -36,12 +36,12 @@ export default function CommentForm({ onCreated }) {
     }
   }
 
-  if (!token) return <div className="bg-minty text-black px-4 py-2 rounded"><p>Please log in to leave a comment.</p>{message && <p role="status">{message}</p>}</div>;
+  if (!token) return <div className="comment-notice"><p>Please log in to leave a comment.</p>{message && <p role="status">{message}</p>}</div>;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2">
-      <textarea className="w-full border border-gray-300 p-2 rounded text-black" value={content} onChange={event => setContent(event.target.value)} placeholder="Write your comment..." maxLength={10000} required disabled={pending} />
-      <button type="submit" disabled={pending || !content.trim()} className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">{pending ? "Submitting..." : "Submit"}</button>
+      <textarea className="field comment-input" value={content} onChange={event => setContent(event.target.value)} placeholder="Write your comment..." maxLength={10000} required disabled={pending} />
+      <button type="submit" disabled={pending || !content.trim()} className="action-button">{pending ? "Submitting..." : "Submit"}</button>
       {message && <p role="status" className="text-sm mt-2">{message}</p>}
     </form>
   );
