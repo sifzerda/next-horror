@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["scripts/*.mjs", "__tests__/*.spec.js", "prisma.config.mjs"],
+  "project": ["src/**/*.{js,jsx,mjs,ts,tsx}", "lib/**/*.{js,mjs}", "scripts/*.mjs", "__tests__/*.js", "*.{js,mjs,ts}"],
+  "ignoreUnresolved": ["/_next/static/pagefind/pagefind.js"]
+}

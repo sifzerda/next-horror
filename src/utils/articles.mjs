@@ -16,7 +16,7 @@ export const ARTICLES = [
   { route: "/contact", title: "Contact", category: CATEGORY.GENERAL, sidebar: false, draft: true }
 ];
 
-export const ARTICLE_BY_ROUTE = new Map(ARTICLES.map(article => [article.route, article]));
+const ARTICLE_BY_ROUTE = new Map(ARTICLES.map(article => [article.route, article]));
 export const ARTICLE_ROUTES = ARTICLES.map(article => article.route);
 export const SEARCHABLE_ARTICLES = ARTICLES.filter(article => !article.draft);
 export const SIDEBAR_LINKS = ARTICLES.filter(article => article.sidebar !== false).map(({ route, title }) => ({ href: route, label: title }));
@@ -24,8 +24,4 @@ export const TOPICS = Object.fromEntries(Object.values(CATEGORY).map(category =>
 
 export function getArticle(route) {
   return ARTICLE_BY_ROUTE.get(route);
-}
-
-export function topicForRoute(route) {
-  return getArticle(route)?.category || CATEGORY.GENERAL;
 }

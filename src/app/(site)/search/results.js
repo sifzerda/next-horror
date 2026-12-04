@@ -189,11 +189,11 @@ export default function SearchResultsPage() {
             <button type="button" className="mt-2 underline" onClick={retrySearch}>Try again</button>
           </div>
         ) : totalResults === 0 ? (
-          <p className="text-sm italic text-center">No results found for "{query}".</p>
+          <p className="text-sm italic text-center">No results found for &quot;{query}&quot;.</p>
         ) : (
           <p className="text-sm italic text-center">
             Showing {paginatedResults.length} of {totalResults} result
-            {totalResults !== 1 && "s"} for "{query}" (Page {currentPage} of {totalPages}){topic && ` — ${topic}`}
+            {totalResults !== 1 && "s"} for &quot;{query}&quot; (Page {currentPage} of {totalPages}){topic && ` — ${topic}`}
           </p>
         )}
 
