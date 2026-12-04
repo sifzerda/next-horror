@@ -1,5 +1,6 @@
 // src/app/home.js
 import Image from "next/image";
+import banner from "@/app/assets/genrebanner.jpg";
 
 export default function Home() {
   return (
@@ -21,10 +22,8 @@ export default function Home() {
       {/* 2nd Banner Box with Image */}
       <div className="bg-transparent border border-white rounded-b-md overflow-hidden w-full max-w-screen-xl mx-auto shadow -mt-8">
         <Image
-          src="/your-image.jpg"
+          src={banner}
           alt="Atmospheric horror background"
-          width={1600}
-          height={400}
           className="w-full h-auto object-cover"
           priority
         />

@@ -1,13 +1,5 @@
-// src/app/contact.js
+import PlaceholderPage from "@/components/PlaceholderPage";
 
-function Contact() {
-  return (
-    <>
-      <h1 className="text-2xl font-bold mb-4">Contact Us</h1>
-      <p>If you have questions, please reach out!</p>
-      {/* Add your contact form or details here */}
-    </>
-  );
+export default function Contact() {
+  return <PlaceholderPage title="Contact Us" />;
 }
-
-export default Contact;

@@ -19,7 +19,7 @@ function Header() {
   const links = [
     { href: '/', label: 'About' },
     { href: '/contact', label: 'Contact' },
-    { href: '/', label: 'Fiction Map' },
+    { href: 'https://fictionmap.vercel.app', label: 'Fiction Map' },
   ];
 
   if (isLoggedIn) {
@@ -51,7 +51,7 @@ function Header() {
           />
         </div>
         <span className="text-2xl sm:text-3xl font-extrabold font-serif uppercase tracking-widest text-red-700 drop-shadow-[0_0_8px_rgba(255,0,0,0.7)] flicker glow-hover">
-          My Website
+          Horror Map
         </span>
       </div>
 

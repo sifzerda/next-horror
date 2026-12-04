@@ -1,13 +1,5 @@
-// src/app/about.js
+import PlaceholderPage from "@/components/PlaceholderPage";
 
-function About() {
-  return (
-    <>
-      <h1 className="text-2xl font-bold mb-4">About</h1>
-      <p>If you have questions, please reach out!</p>
-      {/* Add your contact form or details here */}
-    </>
-  );
+export default function About() {
+  return <PlaceholderPage title="About" />;
 }
-
-export default About;
