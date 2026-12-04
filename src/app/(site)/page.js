@@ -1,6 +1,9 @@
 // src/app/home.js
 import Image from "next/image";
 import banner from "@/app/assets/genrebanner.jpg";
+import { articleMetadata } from "@/utils/articleMetadata.mjs";
+
+export const metadata = articleMetadata("/");
 
 export default function Home() {
   return (

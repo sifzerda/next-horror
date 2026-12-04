@@ -2,6 +2,9 @@
 import Comments from '@/components/Comments';
 import Image from "next/image";
 import techBanner from "@/app/assets/techbanner.jpg";
+import { articleMetadata } from "@/utils/articleMetadata.mjs";
+
+export const metadata = articleMetadata("/techniques");
 
 function Techniques() {
   return (
