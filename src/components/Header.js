@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import useAuth, { setToken } from "@/hooks/useAuth";
+import { getArticle } from "@/utils/articles.mjs";
 
 function Header() {
   const pathname = usePathname();
@@ -17,8 +18,8 @@ function Header() {
 
   // Base links
   const links = [
-    { href: '/', label: 'About' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/', label: getArticle('/').title },
+    { href: '/contact', label: getArticle('/contact').title },
     { href: 'https://fictionmap.vercel.app', label: 'Fiction Map' },
   ];
 
